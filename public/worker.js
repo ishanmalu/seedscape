@@ -240,7 +240,9 @@ function mesh({ x, z, n, s, structs: types }) {
   const base = minY - 4;
   const seaY = Y(SEA - 1) + (0.5 / s) * E;
 
-  const MAXQ = n * n * 5 + n * 4;
+  // Land can emit a top and four sides per cell; submerged cells also emit
+  // water tops, plus the water walls around the mesh boundary.
+  const MAXQ = n * n * 6 + n * 4;
   const pos = new Float32Array(MAXQ * 12), nor = new Int8Array(MAXQ * 12), col = new Uint8Array(MAXQ * 12);
   let q = 0;
   // Quad a-b-c-d, counter-clockwise seen from outside; lo/hi colours per edge.
