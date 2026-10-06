@@ -180,6 +180,9 @@ async function structs({ tx, tz, bpp, types, mc, seed, dim }) {
     const key = `s|${CACHE_V}|${mc}|${seed}|${dim}|${t}|${bpp}|${tx}|${tz}`;
     const hit = await cacheGet(key);
     if (hit) { byType[t] = hit.found; continue; }
+    // Another request may have changed the worker's generator while the cache
+    // lookup was pending. Restore this request's world before using cubiomes.
+    init(mc, seed, dim);
     const found = [];
     if (t === END_ISLANDS) {
       const n = mod._sm_end_islands(x0, z0, x0 + span - 1, z0 + span - 1), o = out();
