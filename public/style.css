@@ -537,3 +537,15 @@ body.welcoming > .glass { visibility: hidden; }
 #seed { padding: 9px 10px; font-size: 12.5px; }
 #saved-menu { top: calc(100% + 6px); left: 0; right: 0; margin-top: 0; }
 @media (max-width: 760px) { #seedbar, #layers-card { width: auto; } }
+
+/* ---------- foldable cover screens (~280px) ---------- */
+@media (max-width: 340px) {
+  #modebar { flex-wrap: wrap; gap: 6px; }
+  #modebar .seg button { padding: 6px 7px; }
+  #share { padding-inline: 10px; }
+  .welcome-card { padding: 20px 16px 16px; }
+  .welcome-card h1 { font-size: 22px; }
+  .welcome-row { flex-wrap: wrap; }
+  #welcome-version, #welcome-go { flex: 1 1 100%; }
+  #welcome-seed { min-width: 0; }
+}
